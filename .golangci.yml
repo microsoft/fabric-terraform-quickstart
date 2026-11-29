@@ -17,6 +17,7 @@ linters:
     - depguard
     - err113
     - exhaustruct
+    - exhaustruct_v5
     - funlen
     - goheader
     - gomoddirectives

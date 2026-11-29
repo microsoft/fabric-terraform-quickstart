@@ -47,6 +47,9 @@ header = { "Accept-Encoding" = "deflate, compress, gzip, br, zstd" }
 # Ignore case of paths when matching glob patterns.
 glob_ignore_case = true
 
+# GitHub intermittently returns 503 for this public upstream README in CI.
+exclude = ["^https://github\\.com/tfutils/tfenv/blob/master/README\\.md$"]
+
 # Exclude all private IPs from checking.
 exclude_all_private = true
 

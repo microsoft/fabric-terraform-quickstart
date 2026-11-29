@@ -35,17 +35,17 @@ func TestTerraform_Workspace(t *testing.T) {
 	}
 
 	// Defer 'terraform Destroy'
-	defer terraform.Destroy(t, terraformOptions)
+	defer terraform.DestroyContext(t, t.Context(), terraformOptions)
 
 	// Run `terraform Init` to initialize Terraform and download the Terraform Provider for Fabric
-	terraform.Init(t, terraformOptions)
+	terraform.InitContext(t, t.Context(), terraformOptions)
 
 	// Run `terraform Apply` to deploy resources.
-	terraform.Apply(t, terraformOptions)
+	terraform.ApplyContext(t, t.Context(), terraformOptions)
 
 	// Run `terraform output` to read the expected values out of the terraform.tfstate output
-	expectedWorkspaceID := terraform.Output(t, terraformOptions, "workspace_id")
-	expectedWorkspaceRoleAssignmentID := terraform.Output(t, terraformOptions, "workspace_role_assignment_id")
+	expectedWorkspaceID := terraform.OutputContext(t, t.Context(), terraformOptions, "workspace_id")
+	expectedWorkspaceRoleAssignmentID := terraform.OutputContext(t, t.Context(), terraformOptions, "workspace_role_assignment_id")
 
 	// Get actual values from the SDK
 	credentials, _ := azidentity.NewDefaultAzureCredential(&azidentity.DefaultAzureCredentialOptions{})
